@@ -10,7 +10,7 @@ name of the target pypi package
 * `outdir` : `str`, optional \
 path of the directory where the gathered data will be saved into csv files (default None)
 
-In these examples we initilaize a `WritePypiStat` class in order to collect statistics about `write-pypistat` pypi package.
+In these examples we initilaize a `WritePypiStat` class in order to collect statistics about `pypistats` pypi package.
 
 #### Example - Initilaize without `outdir`
 
@@ -19,7 +19,7 @@ Because `outdir` is `None` the gathered statistics will be only printed to the c
 ```python
 from writepypistat import WritePypiStat
 
-write_pypistat = WritePypiStat("write-pypistat")
+write_pypistat = WritePypiStat("pypistats")
 ```
 
 #### Example - Initilaize with `outdir`
@@ -29,7 +29,7 @@ Because `outdir` is not `None` the gathered statistics will be saved into csv fi
 ```python
 from writepypistat import WritePypiStat
 
-write_pypistat = WritePypiStat("write-pypistat", "stats/write-pypistat")
+write_pypistat = WritePypiStat("pypistats", "stats/pypistats")
 ```
 
 ## Properties of the WritePypiStat class
@@ -49,9 +49,9 @@ flag used to drop total row (derived) from pypi statistics (default `True`)
 ```python
 from writepypistat import WritePypiStat
 
-write_pypistat = WritePypiStat("write-pypistat")
+write_pypistat = WritePypiStat("pypistats")
 
-write_pypistat.outdir = "stats/write-pypistat"
+write_pypistat.outdir = "stats/pypistats"
 ```
 
 #### Example - Change `drop_percent_column`
@@ -59,7 +59,7 @@ write_pypistat.outdir = "stats/write-pypistat"
 ```python
 from writepypistat import WritePypiStat
 
-write_pypistat = WritePypiStat("write-pypistat")
+write_pypistat = WritePypiStat("pypistats")
 
 write_pypistat.drop_percent_column= False
 ```
@@ -69,7 +69,40 @@ write_pypistat.drop_percent_column= False
 ```python
 from writepypistat import WritePypiStat
 
-write_pypistat = WritePypiStat("write-pypistat")
+write_pypistat = WritePypiStat("pypistats")
 
 write_pypistat.drop_total_row= False
 ```
+
+## Methods of the WritePypiStat class
+
+`WritePypiStat` has two public methods:
+* `get_pypistat` : Returns the specified pypi statistics. Args:
+
+    * `stat_type` : `enum`
+type of the statistics \
+(`overall`, `python_major`, `python_minor`, `system`)
+
+    * `start_date` : `str`, optional
+start date of the statistics, should be in one of the following formats:
+        * "%Y", for example "2022" \
+which means to be collected from "2022-01-01"
+        * "%Y-%m", for example "2022-01" \
+which means to be collected from "2022-01-01"
+        * "%Y-%m-%d", for example "2022-01-01" \
+which means to be collected from "2022-01-01"
+        * None \
+which means to be collected from the last available date \
+default (None)
+
+    * `end_date` : `str`, optional
+end date of the statistics, should be in one of the following formats:
+        * "%Y", for example "2022" \
+which means to be collected until "2022-12-31"
+        * "%Y-%m", for example "2022-12" \
+which means to be collected until "2022-12-31"
+        * "%Y-%m-%d", for example "2022-12-31" \
+which means to be collected until "2022-12-31"
+        * None \
+which means to be collected until the actual day \
+default (None)
