@@ -80,7 +80,8 @@ write_pypistat.drop_total_row= False
 
 ### `get_pypistat`
 
-Returns the specified pypi statistics. Args:
+Returns the specified pypi statistics. \
+Args:
 
 * `stat_type` : `enum`
 type of the statistics \
@@ -88,24 +89,24 @@ type of the statistics \
 
 * `start_date` : `str`, optional
 start date of the statistics, should be in one of the following formats:
-    * "%Y", for example "2022" \
-which means to be collected from "2022-01-01"
-    * "%Y-%m", for example "2022-01" \
-which means to be collected from "2022-01-01"
-    * "%Y-%m-%d", for example "2022-01-01" \
-which means to be collected from "2022-01-01"
-    * None \
+    * `%Y`, for example `2022` \
+which means to be collected from `2022-01-01`
+    * `%Y-%m`, for example `2022-01` \
+which means to be collected from `2022-01-01`
+    * `%Y-%m-%d`, for example `2022-01-01` \
+which means to be collected from `2022-01-01`
+    * `None` \
 which means to be collected from the last available date \
-default (None)
+default (`None`)
 
 * `end_date` : `str`, optional
 end date of the statistics, should be in one of the following formats:
-    * "%Y", for example "2022" \
-which means to be collected until "2022-12-31"
-    * "%Y-%m", for example "2022-12" \
-which means to be collected until "2022-12-31"
-    * "%Y-%m-%d", for example "2022-12-31" \
-which means to be collected until "2022-12-31"
-    * None \
+    * `%Y`, for example `2022` \
+which means to be collected until `2022-12-31`
+    * `%Y-%m`, for example `2022-12` \
+which means to be collected until `2022-12-31`
+    * `%Y-%m-%d`, for example `2022-12-31` \
+which means to be collected until `2022-12-31`
+    * `None` \
 which means to be collected until the actual day \
-default (None)
+default (`None`)
