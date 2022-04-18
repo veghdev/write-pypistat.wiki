@@ -76,33 +76,36 @@ write_pypistat.drop_total_row= False
 
 ## Methods of the WritePypiStat class
 
-`WritePypiStat` has two public methods:
-* `get_pypistat` : Returns the specified pypi statistics. Args:
+`WritePypiStat` has two public methods.
 
-    * `stat_type` : `enum`
+### `get_pypistat`
+
+Returns the specified pypi statistics. Args:
+
+* `stat_type` : `enum`
 type of the statistics \
 (`overall`, `python_major`, `python_minor`, `system`)
 
-    * `start_date` : `str`, optional
+* `start_date` : `str`, optional
 start date of the statistics, should be in one of the following formats:
-        * "%Y", for example "2022" \
+    * "%Y", for example "2022" \
 which means to be collected from "2022-01-01"
-        * "%Y-%m", for example "2022-01" \
+    * "%Y-%m", for example "2022-01" \
 which means to be collected from "2022-01-01"
-        * "%Y-%m-%d", for example "2022-01-01" \
+    * "%Y-%m-%d", for example "2022-01-01" \
 which means to be collected from "2022-01-01"
-        * None \
+    * None \
 which means to be collected from the last available date \
 default (None)
 
-    * `end_date` : `str`, optional
+* `end_date` : `str`, optional
 end date of the statistics, should be in one of the following formats:
-        * "%Y", for example "2022" \
+    * "%Y", for example "2022" \
 which means to be collected until "2022-12-31"
-        * "%Y-%m", for example "2022-12" \
+    * "%Y-%m", for example "2022-12" \
 which means to be collected until "2022-12-31"
-        * "%Y-%m-%d", for example "2022-12-31" \
+    * "%Y-%m-%d", for example "2022-12-31" \
 which means to be collected until "2022-12-31"
-        * None \
+    * None \
 which means to be collected until the actual day \
 default (None)
