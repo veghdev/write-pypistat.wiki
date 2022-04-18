@@ -166,5 +166,5 @@ from writepypistat import WritePypiStat
 
 write_pypistat = WritePypiStat("pypistats")
 
-write_pypistat.write_pypistat("overall", "month", "2022", "2022-03")
+write_pypistat.write_pypistat("system", "month", "2022", "2022-03")
 ```
