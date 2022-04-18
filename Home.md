@@ -110,3 +110,61 @@ which means to be collected until `2022-12-31`
     * `None` \
 which means to be collected until the actual day \
 default (`None`)
+
+#### Example - Get pypi `overall` statistics between `2022-03-01` and `2022-04-10`
+
+```python
+from writepypistat import WritePypiStat
+
+write_pypistat = WritePypiStat("pypistats")
+
+stats = write_pypistat.get_pypistat("overall", "2022-03", "2022-04-10")
+```
+
+### `write_pypistat`
+
+Writes the specified pypi statistics. \
+Args:
+
+* `stat_type` : `enum`
+type of the statistics \
+(`overall`, `python_major`, `python_minor`, `system`)
+
+* `date_period` : `enum`
+grouping of the statistics \
+(`day`, `month`, `None`) \
+default (`None`)
+
+* `start_date` : `str`, optional
+start date of the statistics, should be in one of the following formats:
+    * `%Y`, for example `2022` \
+which means to be collected from `2022-01-01`
+    * `%Y-%m`, for example `2022-01` \
+which means to be collected from `2022-01-01`
+    * `%Y-%m-%d`, for example `2022-01-01` \
+which means to be collected from `2022-01-01`
+    * `None` \
+which means to be collected from the last available date \
+default (`None`)
+
+* `end_date` : `str`, optional
+end date of the statistics, should be in one of the following formats:
+    * `%Y`, for example `2022` \
+which means to be collected until `2022-12-31`
+    * `%Y-%m`, for example `2022-12` \
+which means to be collected until `2022-12-31`
+    * `%Y-%m-%d`, for example `2022-12-31` \
+which means to be collected until `2022-12-31`
+    * `None` \
+which means to be collected until the actual day \
+default (`None`)
+
+#### Example - Write pypi `system` statistics between `2022-01-01` and `2022-03-31`, grouped by month
+
+```python
+from writepypistat import WritePypiStat
+
+write_pypistat = WritePypiStat("pypistats")
+
+write_pypistat.write_pypistat("overall", "month", "2022", "2022-03")
+```
