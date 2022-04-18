@@ -38,9 +38,9 @@ write_pypistat = WritePypiStat("write-pypistat", "stats/write-pypistat")
 * `outdir` : `str`, optional \
 path of the directory where the gathered data will be saved into csv files (default None)
 * `drop_percent_column` : `bool`, optional \
-flag used to drop percent column from pypi statistics (default `True`)
+flag used to drop percent column (derived) from pypi statistics (default `True`)
 * `drop_total_row` : `bool`, optional \
-flag used to drop total row from pypi statistics (default `True`)
+flag used to drop total row (derived) from pypi statistics (default `True`)
 
 #### Example - Change `outdir`
 
