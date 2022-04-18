@@ -10,8 +10,6 @@ name of the target pypi package
 * `outdir` : `str`, optional \
 path of the directory where the gathered data will be saved into csv files (default None)
 
-### Example - Initilaize a `WritePypiStat` class
-
 In these examples we initilaize a `WritePypiStat` class in order to collect statistics about `write-pypistat` pypi package.
 
 #### Example - Initilaize without `outdir`
