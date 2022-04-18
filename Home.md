@@ -32,15 +32,44 @@ from writepypistat import WritePypiStat
 write_pypistat = WritePypiStat("write-pypistat", "stats/write-pypistat")
 ```
 
+## Properties of the WritePypiStat class
+
+`WritePypiStat` has three property:
+* `outdir` : `str`, optional \
+path of the directory where the gathered data will be saved into csv files (default None)
+* `drop_percent_column` : `bool`, optional \
+flag used to drop percent column from pypi statistics (default `True`)
+* `drop_total_row` : `bool`, optional \
+flag used to drop total row from pypi statistics (default `True`)
+
 #### Example - Change `outdir`
 
-`outdir` can be changed at anytime.
+`outdir` can be changed or set at anytime.
 
 ```python
 from writepypistat import WritePypiStat
 
-write_pypistat = WritePypiStat("write-pypistat", "stats")
+write_pypistat = WritePypiStat("write-pypistat")
 
 write_pypistat.outdir = "stats/write-pypistat"
 ```
 
+#### Example - Change `drop_percent_column`
+
+```python
+from writepypistat import WritePypiStat
+
+write_pypistat = WritePypiStat("write-pypistat")
+
+write_pypistat.drop_percent_column= False
+```
+
+#### Example - Change `drop_total_row`
+
+```python
+from writepypistat import WritePypiStat
+
+write_pypistat = WritePypiStat("write-pypistat")
+
+write_pypistat.drop_total_row= False
+```
