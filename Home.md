@@ -37,6 +37,8 @@ write_pypistat = WritePypiStat("pypistats", "stats/pypistat")
 `WritePypiStat` has three property:
 * `outdir` : `str`, optional \
 path of the directory where the gathered data will be saved into csv files (default None)
+* `merge_stored_data` : `bool`, optional \
+flag used to merge actual pypi statistics with previously stored (default `True`)
 * `drop_percent_column` : `bool`, optional \
 flag used to drop percent column (derived) from pypi statistics (default `True`)
 * `drop_total_row` : `bool`, optional \
@@ -53,6 +55,15 @@ write_pypistat = WritePypiStat("pypistats")
 
 write_pypistat.outdir = "stats/pypistat"
 ```
+
+#### Example - Change `merge_stored_data`
+
+```python
+from writepypistat import WritePypiStat
+
+write_pypistat = WritePypiStat("pypistats")
+
+write_pypistat.merge_stored_data= False
 
 #### Example - Change `drop_percent_column`
 
