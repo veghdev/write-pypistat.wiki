@@ -188,5 +188,5 @@ from writepypistat import WritePypiStat
 write_pypistat = WritePypiStat("pypistats")
 write_pypistat.date_period = "month"
 
-write_pypistat.write_pypistat("system", "month", "2022", "2022-03")
+write_pypistat.write_pypistat("system", "2022", "2022-03")
 ```
