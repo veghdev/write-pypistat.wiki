@@ -144,7 +144,7 @@ type of the statistics \
 
 * `date_period` : `enum`
 grouping of the statistics \
-(`day`, `month`, `None`) \
+(`day`, `month`, `year`, `None`) \
 default (`None`)
 
 * `start_date` : `str`, optional
