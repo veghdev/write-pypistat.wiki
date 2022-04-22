@@ -37,6 +37,10 @@ write_pypistat = WritePypiStat("pypistats", "stats/pypistat")
 `WritePypiStat` has three property:
 * `outdir` : `str`, optional \
 path of the directory where the gathered data will be saved into csv files (default None)
+* `date_period` : `enum`, optional \
+grouping of the statistics \
+(`day`, `month`, `year`, `None`) \
+default (`year`)
 * `merge_stored_data` : `bool`, optional \
 flag used to merge actual pypi statistics with previously stored (default `True`)
 * `drop_percent_column` : `bool`, optional \
@@ -54,6 +58,16 @@ from writepypistat import WritePypiStat
 write_pypistat = WritePypiStat("pypistats")
 
 write_pypistat.outdir = "stats/pypistat"
+```
+
+#### Example - Change `date_period`
+
+```python
+from writepypistat import WritePypiStat
+
+write_pypistat = WritePypiStat("pypistats")
+
+write_pypistat.date_period= "month"
 ```
 
 #### Example - Change `merge_stored_data`
@@ -142,11 +156,6 @@ Args:
 type of the statistics \
 (`overall`, `python_major`, `python_minor`, `system`)
 
-* `date_period` : `enum`
-grouping of the statistics \
-(`day`, `month`, `year`, `None`) \
-default (`None`)
-
 * `start_date` : `str`, optional
 start date of the statistics, should be in one of the following formats:
     * `%Y`, for example `2022` \
@@ -177,6 +186,7 @@ default (`None`)
 from writepypistat import WritePypiStat
 
 write_pypistat = WritePypiStat("pypistats")
+write_pypistat.date_period = "month"
 
 write_pypistat.write_pypistat("system", "month", "2022", "2022-03")
 ```
