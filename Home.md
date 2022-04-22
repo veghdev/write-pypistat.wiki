@@ -29,7 +29,7 @@ Because `outdir` is not `None` the gathered statistics will be saved into csv fi
 ```python
 from writepypistat import WritePypiStat
 
-write_pypistat = WritePypiStat("pypistats", "stats/pypistats")
+write_pypistat = WritePypiStat("pypistats", "stats/pypistat")
 ```
 
 ## Properties of the WritePypiStat class
@@ -51,7 +51,7 @@ from writepypistat import WritePypiStat
 
 write_pypistat = WritePypiStat("pypistats")
 
-write_pypistat.outdir = "stats/pypistats"
+write_pypistat.outdir = "stats/pypistat"
 ```
 
 #### Example - Change `drop_percent_column`
