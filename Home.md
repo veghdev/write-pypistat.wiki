@@ -77,7 +77,7 @@ from writepypistat import WritePypiStat
 
 write_pypistat = WritePypiStat("pypistats")
 
-write_pypistat.merge_stored_data= False
+write_pypistat.merge_stored_data = False
 ```
 
 #### Example - Change `drop_percent_column`
