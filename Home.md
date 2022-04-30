@@ -2,6 +2,8 @@
 
 write-pypistat makes it easy to collect, filter and save pypi statistics to csv files.
 
+Visit our [documentation](https://veghdev.github.io/write-pypistat/) site for code reference.
+
 ## Initilaize a new WritePypiStat class
 
 In these examples we initilaize a `WritePypiStat` class in order to collect statistics about `pypistats` pypi package.
