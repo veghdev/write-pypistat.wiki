@@ -8,6 +8,10 @@ Visit our [documentation](https://veghdev.github.io/write-pypistat/) site for co
 
 In these examples we initilaize a `WritePypiStat` class in order to collect statistics about `pypistats` pypi package.
 
+Parameters:
+ - `package_name`: name of the target pypi package
+ - `outdir`: path of the directory where the gathered data will be saved into csv files
+
 #### Example - Initilaize without `outdir`
 
 Because `outdir` is `None` the gathered statistics will be only printed to the console.
@@ -29,6 +33,14 @@ write_pypistat = WritePypiStat("pypistats", "stats/pypistat")
 ```
 
 ## Properties of the WritePypiStat class
+
+Properties:
+ - `outdir`: path of the directory where the gathered data will be saved into csv files
+ - `date_period`: grouping of the statistics
+ - `write_package_name`: flag used to write the name of the package into a csv column
+ - `merge_stored_data`: flag used to merge actual pypi statistics with previously stored
+ - `drop_percent_column`: flag used to drop percent column from pypi statistics
+ - `outdir`: flag used to drop total row from pypi statistics
 
 #### Example - Change `outdir`
 
@@ -96,6 +108,11 @@ write_pypistat.drop_total_row= False
 
 ### `get_pypistat`
 
+Parameters:
+ - `stat_type`: type of the statistics
+ - `start_date`: start date of the statistics
+ - `end_date`: end date of the statistics
+
 #### Example - Get pypi `overall` statistics between `2022-03-01` and `2022-04-10`
 
 ```python
@@ -107,6 +124,12 @@ stats = write_pypistat.get_pypistat("overall", "2022-03", "2022-04-10")
 ```
 
 ### `write_pypistat`
+
+Parameters:
+ - `stat_type`: type of the statistics
+ - `start_date`: start date of the statistics
+ - `end_date`: end date of the statistics
+ - `postfix`: postfix of the csv file
 
 #### Example - Write pypi `system` statistics between `2022-01-01` and `2022-03-31`, grouped by month
 
