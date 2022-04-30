@@ -40,7 +40,7 @@ Properties:
  - `write_package_name`: flag used to write the name of the package into a csv column
  - `merge_stored_data`: flag used to merge actual pypi statistics with previously stored
  - `drop_percent_column`: flag used to drop percent column from pypi statistics
- - `outdir`: flag used to drop total row from pypi statistics
+ - `drop_total_row`: flag used to drop total row from pypi statistics
 
 #### Example - Change `outdir`
 
