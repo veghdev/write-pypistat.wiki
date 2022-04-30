@@ -52,6 +52,16 @@ write_pypistat = WritePypiStat("pypistats")
 write_pypistat.date_period= "month"
 ```
 
+#### Example - Change `write_package_name`
+
+```python
+from writepypistat import WritePypiStat
+
+write_pypistat = WritePypiStat("pypistats")
+
+write_pypistat.write_package_name = True
+```
+
 #### Example - Change `merge_stored_data`
 
 ```python
