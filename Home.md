@@ -39,6 +39,7 @@ Properties:
  - `date_period`: grouping of the statistics
  - `write_package_name`: flag used to write the name of the package into a csv column
  - `merge_stored_data`: flag used to merge actual pypi statistics with previously stored
+ - `fill_no_data`: flag used to create empty lines with 0 download when data is not available
  - `drop_percent_column`: flag used to drop percent column from pypi statistics
  - `drop_total_row`: flag used to drop total row from pypi statistics
 
@@ -82,6 +83,16 @@ from writepypistat import WritePypiStat
 write_pypistat = WritePypiStat("pypistats")
 
 write_pypistat.merge_stored_data = False
+```
+
+#### Example - Change `fill_no_data`
+
+```python
+from writepypistat import WritePypiStat
+
+write_pypistat = WritePypiStat("pypistats")
+
+write_pypistat.fill_no_data = False
 ```
 
 #### Example - Change `drop_percent_column`
